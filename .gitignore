@@ -1,0 +1,10 @@
+.env/
+__pycache__/
+.env
+*.pyc
+.env.local
+
+# Virtual environments
+env/
+venv/
+myvenv/

@@ -1,0 +1,29 @@
+Set up a source connector in Apache Kafka® using Avro to write and serialize data, and leveraging Schema Registry to manage schemas.
+serialize data using Avro, manage schemas with Schema Registry, and consume Avro-formatted data using a deserializing consumer.
+cmd :confluent kafka topic consume --from-beginning datagen-topic
+confluent kafka topic consume --from-beginning datagen-topic gives gibberish output with few recognizable strings
+
+% Headers: [task.generation="0" task.id="0" current.iteration="2129"]
+�������W�!Item_54���-!@
+                       City_4
+                             State_��
+% Headers: [task.generation="0" task.id="0" current.iteration="2135"]
+���ȞەW�!Item_331���>,� @
+City_
+     State_
+% Headers: [task.generation="0" task.id="0" current.iteration="2141"]
+������V�!Item_167t��{���?City_57State_51�
+% Headers: [task.generation="0" task.id="0" current.iteration="2147"]
+���ԧ��W�!Item_362����J#@
+
+To properly read the data, tell the consumer to fetch the Avro schema from Schema Registry and deserialize the data:
+
+confluent kafka topic consume --value-format avro --schema-registry-api-key {API Key} --schema-registry-api-secret {API Secret} datagen-topic
+output:
+{"address":{"city":"City_72","state":"State_3","zipcode":46382},"itemid":"Item_251","orderid":12548,"ordertime":1495934077242,"orderunits":7.880687719758203}
+% Headers: [task.generation="0" task.id="0" current.iteration="12548"]
+{"address":{"city":"City_43","state":"State_5","zipcode":78096},"itemid":"Item_4","orderid":12549,"ordertime":1496104836751,"orderunits":8.312690165093349}
+% Headers: [task.generation="0" task.id="0" current.iteration="12549"]
+{"address":{"city":"City_","state":"State_","zipcode":20985},"itemid":"Item_87","orderid":12550,"ordertime":1499063223360,"orderunits":5.618495032210514}
+% Headers: [task.generation="0" task.id="0" current.iteration="12550"]
+When using Confluent Cloud, each Kafka topic is automatically turned into a Flink table that leverages any associated schema.
